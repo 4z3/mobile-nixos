@@ -24,6 +24,7 @@
 , writeShellScript
 , writeShellScriptBin
 
+, python3
 , perl
 , bc
 , net-tools
@@ -223,7 +224,7 @@ stdenv.mkDerivation (inputArgs // {
   updateConfigFromStructuredConfig = !__mobile-nixos-useStrictKernelConfig;
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
-  nativeBuildInputs = [ perl bc net-tools openssl rsync gmp libmpc mpfr ]
+  nativeBuildInputs = [ perl bc net-tools openssl rsync gmp libmpc mpfr python3 ]
     ++ optional (target == "uImage") buildPackages.ubootTools
     ++ optional (lib.versionAtLeast version "4.14" && lib.versionOlder version "5.8") libelf
     ++ optional (lib.versionAtLeast version "4.15") util-linux
