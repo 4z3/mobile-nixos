@@ -245,8 +245,8 @@ in
         else (lib.recurseIntoAttrs (pkgs.linuxPackagesFor cfg.package))
       );
 
-      system.boot.loader.kernelFile = mkIf (cfg.package != null && cfg.package ? file) (
-        mkDefault cfg.package.file
+      system.boot.loader.kernelFile = mkIf (cfg.package != null) (
+        mkDefault (cfg.package.file or cfg.package.target)
       );
 
       # Disable kernel config checks as it's EXTREMELY nixpkgs-kernel centric.
