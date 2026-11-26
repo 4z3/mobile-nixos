@@ -18,6 +18,6 @@ mobile-nixos.kernel-builder {
     ./0001-enable-usb-host-by-modifying-dr_mode.patch
   ];
 
-  isModular = true;
+  isModular = false;
   isCompressed = "gz";
 }
