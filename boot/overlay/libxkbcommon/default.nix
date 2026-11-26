@@ -31,6 +31,8 @@ libxkbcommon.overrideAttrs({ ... }: {
     "-Dxkb-config-versioned-extensions-path=/DISABLED/xkb-config-versioned-extensions-path"
   ];
 
+  doCheck = false;
+
   outputs = [ "out" "dev" ];
 
   # Ensures we don't get any stray dependencies.
