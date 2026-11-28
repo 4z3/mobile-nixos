@@ -16,6 +16,7 @@ mobile-nixos.kernel-builder {
 
   patches = [
     ./0001-enable-usb-host-by-modifying-dr_mode.patch
+    ./0002-drm-msm-dpu-keep-the-interrupt-numbers-on-disable.patch
   ];
 
   isModular = false;

@@ -1,0 +1,24 @@
+drm/msm/dpu: keep the command mode encoder's interrupt numbers on disable
+
+dpu_encoder_phys_cmd_disable() zeroes the encoder's interrupt numbers.
+When the encoder gets disabled while it isn't idle, that happens before
+dpu_encoder_phys_cmd_irq_disable(), which then can't unregister the
+callbacks.  The next enable finds them registered (the WARN in
+dpu_core_irq_register_callback()) and doesn't enable the interrupts
+again, so every commit ends in "ctl start interrupt wait failed".
+
+Linux 7.1-rc1 has the function without these lines.
+
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
+@@ -577,10 +577,6 @@
+ 		ctl->ops.update_pending_flush_intf(ctl, phys_enc->hw_intf->idx);
+ 	}
+ 
+-	phys_enc->irq[INTR_IDX_CTL_START] = 0;
+-	phys_enc->irq[INTR_IDX_PINGPONG] = 0;
+-	phys_enc->irq[INTR_IDX_RDPTR] = 0;
+-
+ 	phys_enc->enable_state = DPU_ENC_DISABLED;
+ }
+ 
